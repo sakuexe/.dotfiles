@@ -1,0 +1,20 @@
+# Noctalia config, only the settings that differ from the defaults.
+# All the settings with their defaults: `example.toml` in the noctalia repo.
+# Changes made in the settings UI are saved to ~/.local/state/noctalia/settings.toml
+# and override this file. Copy the ones worth keeping here.
+
+[shell]
+# run launched apps as their own systemd units, so they survive a shell restart
+# (for example a nixos-rebuild switch that restarts the noctalia service)
+launch_apps_as_systemd_services = true
+
+[shell.screenshot]
+directory = "~/Pictures/Screenshots"
+# open every capture in the editor, Enter saves and copies, Esc discards
+annotate = true
+
+[wallpaper]
+directory = "~/Nixos/assets"
+
+[wallpaper.default]
+path = "~/Nixos/assets/minecraft_lake.png"

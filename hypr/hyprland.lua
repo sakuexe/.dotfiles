@@ -31,7 +31,6 @@ local terminal = "ghostty"
 local fileManager = "nautilus"
 local menu = "sh $XDG_CONFIG_HOME/hypr/scripts/appmenu.sh"
 local browser = "vivaldi"
-local powermenu = "nwg-bar"
 
 
 -------------------
@@ -40,12 +39,8 @@ local powermenu = "nwg-bar"
 
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 hl.on("hyprland.start", function () 
-    hl.exec_cmd("waybar & hyprpaper")
+    -- the bar, wallpaper and notifications come from noctalia (a systemd user service)
     hl.exec_cmd('tmux setenv -g HYPRLAND_INSTANCE_SIGNATURE "$HYPRLAND_INSTANCE_SIGNATURE"')
-    hl.exec_cmd("wl-paste --type text --watch cliphist store")
-    hl.exec_cmd("wl-paste --type image --watch cliphist store")
-    hl.exec_cmd("eww open notifications")
-    hl.exec_cmd("blueman-applet")
 end)
 
 
@@ -73,7 +68,6 @@ hl.env("HYPRCURSOR_SIZE", "24")
 --   },
 -- })
 
--- hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
 -- hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
 -- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 
@@ -258,19 +252,20 @@ hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(menu), { release = true }) -- fires on a bare tap of Super
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(powermenu))
-hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("pkill waybar && waybar &"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
+hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("systemctl --user restart noctalia"))
 
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("hyprctl kill"))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 hl.bind("mouse:278", hl.dsp.exec_cmd("playerctl play-pause"), { mouse = true })
 
 -- Screenshots
-hl.bind("Print", hl.dsp.exec_cmd("sh $XDG_CONFIG_HOME/hypr/scripts/screenshots.sh fullscreen"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("sh $XDG_CONFIG_HOME/hypr/scripts/screenshots.sh region"))
+-- noctalia screenshots, settings in noctalia/config.toml [shell.screenshot]
+hl.bind("Print", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 
 -- Window controls
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
@@ -363,10 +358,6 @@ hl.window_rule({ match = { float = true, fullscreen = false }, opacity = "0.95" 
 hl.window_rule({
   match = { class = "steam", initial_title = "Friends List" },
   float = true, size = "500 800", center = true,
-})
-hl.window_rule({
-  match = { class = "^blueman-manager$" },
-  float = true, size = "600 400", move = { "monitor_w-window_w-8", "monitor_h*0.03" },
 })
 hl.window_rule({
   match = { class = "^org\\.pulseaudio\\.pavucontrol$" },
