@@ -13,6 +13,10 @@ directory = "~/Pictures/Screenshots"
 # open every capture in the editor, Enter saves and copies, Esc discards
 annotate = true
 
+[plugins]
+# plugins/websearch, linked to ~/.local/share/noctalia/plugins by homemodules/hyprland.nix
+enabled = ["sakuk/websearch"]
+
 [wallpaper]
 directory = "~/Nixos/assets"
 

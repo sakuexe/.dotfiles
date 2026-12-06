@@ -1,0 +1,15 @@
+id          = "sakuk/websearch"
+name        = "Web search"
+version     = "1.0.0"
+plugin_api  = 24 # argv form of noctalia.runAsync
+author      = "sakuk"
+icon        = "world-search"
+description = "Search DuckDuckGo from the launcher when nothing else matches."
+
+[[launcher_provider]]
+id     = "websearch"
+entry  = "websearch.luau"
+prefix = "g" # /g <query> searches directly
+glyph  = "world-search"
+# also answer normal searches, as the last row (see the score in websearch.luau)
+include_in_global_search = true

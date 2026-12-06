@@ -29,7 +29,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal = "ghostty"
 local fileManager = "nautilus"
-local menu = "sh $XDG_CONFIG_HOME/hypr/scripts/appmenu.sh"
+local menu = "noctalia msg panel-toggle launcher"
 local browser = "vivaldi"
 
 
