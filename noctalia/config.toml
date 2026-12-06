@@ -23,7 +23,7 @@ enabled = ["sakuk/websearch"]
 
 [bar.default]
 # nixos logo (opens nixpkgs search) instead of the launcher, media moved over from the right
-start = ["nixos", "wallpaper", "workspaces", "media"]
+start = ["nixos", "workspaces", "media"]
 # no network or battery, keyboard layout in their place
 end = ["keyboard_layout", "tray", "notifications", "clipboard", "bluetooth", "volume", "brightness", "control-center", "session"]
 
