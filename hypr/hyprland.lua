@@ -30,6 +30,7 @@ hl.monitor({
 local terminal = "ghostty"
 local fileManager = "nautilus"
 local menu = "noctalia msg panel-toggle launcher"
+local controlCenter = "noctalia msg panel-toggle control-center"
 local browser = "vivaldi"
 
 
@@ -251,7 +252,8 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(menu), { release = true }) -- fires on a bare tap of Super
+hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(controlCenter), { release = true }) -- fires on a bare tap of Super
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("systemctl --user restart noctalia"))
 

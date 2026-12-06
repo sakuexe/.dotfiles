@@ -8,6 +8,10 @@
 # (for example a nixos-rebuild switch that restarts the noctalia service)
 launch_apps_as_systemd_services = true
 
+[shell.launcher.providers.panels]
+# list panels and control center tabs in normal searches (bluetooth, audio...), not only behind /pan
+global = true
+
 [shell.screenshot]
 directory = "~/Pictures/Screenshots"
 # open every capture in the editor, Enter saves and copies, Esc discards
@@ -16,6 +20,24 @@ annotate = true
 [plugins]
 # plugins/websearch, linked to ~/.local/share/noctalia/plugins by homemodules/hyprland.nix
 enabled = ["sakuk/websearch"]
+
+[bar.default]
+# nixos logo (opens nixpkgs search) instead of the launcher, media moved over from the right
+start = ["nixos", "wallpaper", "workspaces", "media"]
+# no network or battery, keyboard layout in their place
+end = ["keyboard_layout", "tray", "notifications", "clipboard", "bluetooth", "volume", "brightness", "control-center", "session"]
+
+[widget.nixos]
+type = "custom_button"
+# from nixos-icons, part of every nixos system profile.
+# white + colorize tints it with the bar icon color, so it follows the wallpaper theme
+custom_image = "/run/current-system/sw/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg"
+custom_image_colorize = true
+tooltip = "Nixos btw"
+
+[widget.nixos.actions]
+# uwsm app gives the browser its own scope, so it survives a noctalia restart
+left = "exec uwsm app -- xdg-open https://search.nixos.org/packages"
 
 [wallpaper]
 directory = "~/Nixos/assets"
